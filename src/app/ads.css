@@ -1,0 +1,42 @@
+/* Reservations stay in normal document flow, including when a unit is empty. */
+.ad-slot {
+  --ad-width:336px;
+  --ad-height:250px;
+  display:grid;
+  justify-items:center;
+  min-block-size:var(--ad-height);
+  margin-block:32px;
+}
+.ad-slot-unit {
+  inline-size:min(100%,var(--ad-width));
+  block-size:var(--ad-height);
+}
+.ad-slot[data-placement="top-banner"] { --ad-width:728px; --ad-height:90px }
+.ad-slot[data-placement="sidebar"] { --ad-width:300px; --ad-height:250px; margin-block:0 }
+.catalog-ad-layout { display:grid; grid-template-columns:minmax(0,1fr) 300px; align-items:start; gap:24px }
+.game-result {
+  display:grid;
+  gap:12px;
+  padding:16px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  background:var(--panel);
+}
+.game-result h2 { font-size:21px; font-weight:820 }
+.result-stats { display:flex; flex-wrap:wrap; gap:10px 24px; margin:0 }
+.result-stats dt,.result-badges { color:var(--muted); font-size:13px }
+.result-stats dd { margin:0; font-size:22px; font-weight:800 }
+.result-actions { display:flex; flex-wrap:wrap; gap:8px; align-items:center }
+.share.has-result { display:grid }
+.share.has-result p:empty { display:none }
+@media (max-width:980px) {
+  .catalog-ad-layout { display:block }
+  .ad-slot[data-placement="sidebar"] { display:none }
+}
+@media (max-width:760px) {
+  .ad-slot[data-placement="top-banner"] { --ad-width:320px; --ad-height:50px }
+}
+@media (max-width:365px) {
+  .ad-slot { --ad-width:250px }
+  .ad-slot[data-placement="top-banner"] { --ad-width:234px; --ad-height:60px }
+}

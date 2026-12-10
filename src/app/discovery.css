@@ -1,0 +1,29 @@
+.discovery-tools { display:flex; align-items:stretch; gap:8px; min-width:0 }
+.discover-random { white-space:nowrap }
+.recent-games { margin-top:25px }
+.recent-games h2 { margin:0 0 8px; font-size:20px; font-weight:850; letter-spacing:-.025em }
+.game-jump-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin:0; padding:0; list-style:none }
+.recent-games .game-jump-list { grid-template-columns:repeat(6,minmax(0,1fr)) }
+.game-jump-list li { display:flex; min-width:0 }
+.game-jump {
+  display:flex; align-items:flex-start; justify-content:space-between; gap:5px;
+  width:100%; min-width:0; padding:9px 11px;
+  background:var(--layer); color:var(--text); border:1px solid var(--line); border-radius:9px;
+}
+.game-jump:hover { border-color:#8b9181 }
+.game-jump-content { display:grid; min-width:0; gap:3px; justify-items:start }
+.game-jump strong { font-size:14px; font-weight:825; line-height:1.25; overflow-wrap:anywhere }
+.game-jump small,.game-jump-arrow { color:var(--muted); font-size:12px }
+.play-next { border-top:1px solid var(--line); padding-top:12px }
+.play-next h3 { font-size:15px; font-weight:820; margin:0 0 8px }
+@media (max-width:950px) { .recent-games .game-jump-list { grid-template-columns:repeat(3,minmax(0,1fr)) } }
+@media (max-width:510px) {
+  .discovery-tools .search { flex:1 }
+  .discover-random { padding-inline:9px; gap:6px }
+  .recent-games .game-jump-list { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .play-next .game-jump-list { grid-template-columns:1fr }
+}
+@media (max-width:350px) {
+  .discovery-tools { flex-wrap:wrap }
+  .discovery-tools .search { flex-basis:100% }
+}

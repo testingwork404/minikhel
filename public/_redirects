@@ -1,0 +1,3 @@
+# Exported files and directory indexes take precedence.
+# Unknown URLs get the exported 404 page with a real 404 status.
+/* /404.html 404

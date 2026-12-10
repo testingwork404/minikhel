@@ -1,0 +1,62 @@
+/* Reflex */
+.art-reflex,.art-minefield,.art-hands { display:grid; gap:4px; transform:rotate(-9deg) }
+.art-reflex { grid-template-columns:repeat(2,38px) }
+.art-reflex b,.art-minefield b,.art-hands b { display:grid; place-items:center; aspect-ratio:1; border-radius:6px }
+.art-reflex b { background:#f79c9d; color:#28232f }
+.art-reflex b:nth-child(2) { background:#a9d8ff }
+.art-reflex b:nth-child(3) { background:#a4dec3 }
+.art-reflex b:nth-child(4) { background:#f8d481 }
+.art-minefield { grid-template-columns:repeat(3,27px); transform:rotate(8deg) }
+.art-minefield b { background:#37616a; color:#c2f5ea }
+.art-minefield b:nth-child(5) { background:#d48694; color:#321c29 }
+.art-hands { grid-template-columns:repeat(3,35px); font-size:20px }
+.art-hands b { background:#633f43 }
+.reflex-game,.scramble-game,.hands-game { max-width:520px; margin-inline:auto }
+.reflex-prompt { display:grid; gap:9px; padding:14px 12px; margin-block:12px; border:1px solid var(--line); border-radius:10px; background:var(--layer); color:var(--muted) }
+.reflex-prompt strong { color:var(--text); font-weight:850 }
+.reflex-prompt progress { display:block; width:100%; height:6px; accent-color:#a3cf59 }
+.reflex-targets { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+.reflex-targets button { min-height:84px; display:grid; align-content:center; gap:2px; border-radius:10px; color:#17222b; touch-action:manipulation }
+.reflex-targets strong { font-size:clamp(20px,6vw,31px); font-weight:900 }
+.reflex-targets span { font-size:12px; font-weight:700 }
+.reflex-targets [data-tone="0"] { background:#f79c9d }
+.reflex-targets [data-tone="1"] { background:#a9d8ff }
+.reflex-targets [data-tone="2"] { background:#a4dec3 }
+.reflex-targets [data-tone="3"] { background:#f8d481 }
+
+/* Minefield */
+.mine-grid { display:grid; width:min(100%,435px); gap:3px; margin:auto }
+.mine-grid button {
+  aspect-ratio:1; min-width:0; border:1px solid var(--line); border-radius:5px;
+  display:grid; place-items:center; background:var(--layer); color:var(--text);
+  font-size:clamp(13px,4vw,22px); font-weight:850; line-height:1; touch-action:manipulation;
+}
+.mine-grid button:hover { border-color:var(--muted) }
+.mine-grid button:focus-visible { z-index:1; outline-offset:-2px }
+.mine-grid [data-open=true] { background:var(--panel); color:var(--muted) }
+.mine-grid [data-mine=true],.mine-grid [data-wrong=true] { background:#6b394b; color:#fff }
+.mine-grid [data-exploded=true] { background:#ac3c53; color:#fff }
+
+/* Word Scramble */
+.scramble-category { font-size:13px; font-weight:800; color:var(--muted) }
+.scramble-letters { min-height:45px; display:flex; justify-content:center; flex-wrap:wrap; gap:5px; margin:8px 0 14px }
+.scramble-letters span { display:grid; place-items:center; width:clamp(27px,8vw,44px); aspect-ratio:1; border-radius:7px; background:#cfe7a4; color:#233125; font-size:clamp(16px,4vw,24px); font-weight:900; text-transform:uppercase }
+.scramble-form { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:auto }
+.scramble-form input { border:1px solid var(--line); padding:8px 10px; min-width:8ch; width:min(100%,215px); border-radius:8px; background:var(--layer); color:var(--text); font-size:16px }
+.scramble-hint { color:var(--text); font-size:14px; margin:7px 0 }
+
+/* Rock Paper Scissors */
+.hands-score { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-block:10px }
+.hands-score>div { display:grid; gap:2px; border:1px solid var(--line); border-radius:9px; padding:8px; background:var(--layer) }
+.hands-score strong { font-size:23px; line-height:1.1 }
+.hands-score span,.hands-score small { color:var(--muted); font-size:12px }
+.hands-stage { display:grid; justify-items:center; align-content:start; gap:10px; min-height:140px }
+.hands-stage .game-status { margin:0 }
+.hand-choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; width:100% }
+.hand-choices button { display:grid; gap:3px; min-height:94px; place-content:center; padding:4px; touch-action:manipulation }
+.hand-choices button>span { font-size:clamp(24px,6vw,35px); line-height:1.1 }
+.hand-choices small,.hands-reveal span { color:var(--muted) }
+.hands-history { text-align:left; margin-top:10px; border-top:1px solid var(--line); padding-top:10px; font-size:13px }
+.hands-history summary { cursor:pointer; font-weight:800; margin-bottom:4px }
+.hands-history li { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 10px; padding-block:4px; color:var(--muted) }
+.hands-history strong { color:var(--text) }

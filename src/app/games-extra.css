@@ -1,0 +1,81 @@
+/* Install controls */
+.install-button { white-space:nowrap }
+.install-help { position:relative }
+.install-help summary { list-style:none; cursor:pointer; white-space:nowrap }
+.install-help summary::-webkit-details-marker { display:none }
+.install-help p {
+  position:absolute; z-index:4; right:0; top:100%; width:min(235px,70vw); margin-top:7px;
+  padding:12px; background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:8px;
+  box-shadow:0 8px 20px #0003; font-size:13px; line-height:1.45; font-weight:500
+}
+@media (max-width:365px) {
+  .nav-links { gap:6px }
+  .nav-links>a { display:none }
+}
+
+/* Game card illustrations */
+.badge-teal { background:#a0e6dd }
+.badge-mint { background:#d1e4a7 }
+.badge-sky { background:#abdafa }
+.badge-coral { background:#ffaea9 }
+.art-teal { --art-bg:#203c43; --art-fg:#98e1d6 }
+.art-mint { --art-bg:#2a382e; --art-fg:#cee698 }
+.art-sky { --art-bg:#243858; --art-fg:#add9ff }
+.art-coral { --art-bg:#422d46; --art-fg:#ffa7a2 }
+.art-sudoku { display:grid; grid-template-columns:repeat(4,19px); gap:2px; transform:rotate(-10deg) }
+.art-sudoku b,.art-word b { display:grid; place-items:center; aspect-ratio:1; border-radius:3px }
+.art-sudoku b { background:#99ddd3; color:#193b40; font-size:12px }
+.art-sudoku b:empty { background:#37616a }
+.art-word { display:flex; gap:3px; transform:rotate(8deg) }
+.art-word b { width:25px; background:#8ed6a6; color:#183626; box-shadow:0 3px #183626 }
+.art-word b:nth-child(2n) { background:#efc574 }
+.art-word b:nth-child(3) { background:#b3bac2 }
+.art-flight { position:relative; width:112px; height:86px }
+.art-flight b,.art-flight i { position:absolute; display:block }
+.art-flight b { right:10px; top:0; width:24px; height:26px; background:#72cdb4; box-shadow:0 60px #72cdb4 }
+.art-flight i { left:19px; top:28px; width:34px; height:23px; border-radius:55%; background:#ffc766; transform:rotate(-13deg) }
+.art-flight i::after { content:""; position:absolute; right:7px; top:6px; background:#1b304d; border-radius:50%; width:5px; height:5px }
+.art-flight em { position:absolute; left:5px; top:42px; width:16px; height:2px; background:#c6dcff }
+.art-connect { display:grid; grid-template-columns:repeat(5,15px); gap:4px; transform:rotate(10deg); padding:7px; background:#846aab; border-radius:7px }
+.art-connect b { width:15px; height:15px; border-radius:50%; background:#413653 }
+.art-connect [data-disc="1"] { background:#ff9f9b }
+.art-connect [data-disc="2"] { background:#fce48c }
+
+/* Sudoku */
+.sudoku-board { display:grid; width:min(100%,360px); margin:auto; border:2px solid var(--muted); border-radius:7px; overflow:hidden }
+.sudoku-board button {
+  aspect-ratio:1; display:grid; place-items:center; min-width:0; border-right:1px solid var(--line); border-bottom:1px solid var(--line);
+  background:var(--panel); color:var(--text); font-size:clamp(17px,6vw,31px); font-weight:750
+}
+.sudoku-board button[data-box-right=true] { border-right:2px solid var(--muted) }
+.sudoku-board button[data-box-bottom=true] { border-bottom:2px solid var(--muted) }
+.sudoku-board [data-clue=true] { background:var(--layer); color:var(--muted); font-weight:900 }
+.sudoku-board [aria-pressed=true] { box-shadow:inset 0 0 0 3px #77b68b }
+.sudoku-board [data-wrong=true] { background:#a33749; color:white }
+.sudoku-board small { padding:2px; font-size:clamp(9px,2.5vw,13px); color:var(--muted) }
+.number-pad { display:flex; margin-top:10px; justify-content:center; gap:4px; flex-wrap:wrap }
+.number-pad button { min-width:36px; min-height:40px; padding-inline:8px }
+.sudoku-game .button[aria-pressed=true] { background:var(--lime); color:var(--ink) }
+
+/* Wordle */
+.word-board { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px; width:min(100%,265px); margin:auto }
+.word-tile { display:grid; place-items:center; aspect-ratio:1; background:var(--layer); border:1px solid var(--line); border-radius:5px; text-transform:uppercase; font-size:clamp(17px,6vw,25px); font-weight:900 }
+.word-keys { margin:12px auto 0; max-width:450px }
+.word-keys>div { display:flex; gap:3px; justify-content:center; margin-bottom:4px }
+.word-key { background:var(--layer); color:var(--text); border:1px solid var(--line); border-radius:5px; height:42px; flex:0 1 40px; min-width:0; padding:0 2px; text-transform:uppercase; font-size:clamp(10px,2.9vw,14px); font-weight:800 }
+.word-key:first-child:last-child { flex-basis:44px }
+.word-keys>div:last-child .word-key:is(:first-child,:last-child) { flex-basis:55px; font-size:clamp(9px,2.5vw,12px) }
+.word-tile[data-mark=correct],.word-key[data-mark=correct] { background:#2e704d; border-color:#5eab7d; color:#fff }
+.word-tile[data-mark=present],.word-key[data-mark=present] { background:#f0c56e; border-color:#f0c56e; color:#292514 }
+.word-tile[data-mark=absent],.word-key[data-mark=absent] { background:#515563; border-color:#737786; color:#fff }
+.flappy-canvas { max-width:400px }
+
+/* Connect 4 */
+.connect-board { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px; width:min(100%,410px); margin:auto; padding:5px; background:#4a4575; border-radius:9px }
+.connect-board button { display:grid; gap:4px; padding:3px; border-radius:7px }
+.connect-board button:hover,.connect-board button:focus-visible { background:#655a91 }
+.connect-disc { display:block; aspect-ratio:1; border-radius:50%; background:#262444; border:2px solid #343155 }
+.connect-disc[data-player="1"] { background:#ff9b97; border-color:#f47c88 }
+.connect-disc[data-player="2"] { background:#ffe080; border-color:#dea952 }
+.connect-disc[data-preview=true] { opacity:.47 }
+.connect-disc.winning-disc { outline:2px solid #fff; outline-offset:0 }
