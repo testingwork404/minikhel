@@ -53,3 +53,59 @@
 .card-score-table caption { text-align: left; padding-bottom: .45rem; }
 .card-showdown { display: grid; grid-template-columns: repeat(auto-fit,minmax(156px,1fr)); gap: .75rem; }
 .card-showdown > section { display: grid; align-content: start; gap: .45rem; }
+.art-playing {
+  position: relative;
+  display: grid;
+  width: 116px;
+  height: 104px;
+  place-content: center;
+  justify-items: center;
+  font: 800 23px/1 system-ui, sans-serif;
+}
+.art-playing :is(b,i) {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: 43px;
+  height: 59px;
+  border: 1px solid #d1e5d6;
+  border-radius: 7px;
+  background: #f6fff5;
+  color: #173d33;
+  box-shadow: 0 3px 7px #0a201d80;
+}
+.art-playing span { font-size: 18px; }
+.art-klondike b { color: #a12444; transform: rotate(-11deg); gap: 3px; }
+.art-spider b {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  place-content: start center;
+  padding-top: 3px;
+  font-size: 17px;
+}
+.art-spider b:nth-child(1) { top: 2px; background: #c8e8ce; }
+.art-spider b:nth-child(2) { top: 23px; background: #e1f5dc; }
+.art-spider b:nth-child(3) { top: 44px; place-content: center; padding: 0; gap: 2px; }
+.art-freecell { grid-template-columns: repeat(2, 29px); gap: 5px; font-size: 19px; }
+.art-freecell :is(b,i) { width: 29px; height: 36px; border-radius: 5px; }
+.art-freecell i { background: #243f36; border: 1px dashed #aee684; box-shadow: none; }
+.art-freecell b:last-child { color: #a12444; }
+.art-high-low { grid-auto-flow: column; align-items: center; gap: 6px; }
+.art-high-low b:first-child { transform: translateY(-9px); background: #c6f49e; }
+.art-high-low b:last-child { transform: translateY(9px); background: #ffcf98; color: #63341f; }
+.art-call-break { font-size: 31px; }
+.art-call-break :is(b,i) { grid-area: 1 / 1; }
+.art-call-break i {
+  transform: translateX(-15px) rotate(-16deg);
+  border: 3px solid #e1f5dc;
+  background: repeating-linear-gradient(45deg, #265975 0 4px, #21475e 4px 8px);
+}
+.art-call-break b { transform: translateX(10px) rotate(8deg); }
+.art-teen-patti { grid-auto-flow: column; gap: 4px; }
+.art-teen-patti b { width: 31px; height: 45px; font-size: 20px; }
+.art-teen-patti b:first-child { background: #c8e8ce; }
+.art-teen-patti b:nth-child(2) { transform: translateY(-7px); color: #a12444; }
+.art-teen-patti b:last-child { background: #e1f5dc; }
+.art-scramble b:nth-child(odd) { transform: translateY(-6px) rotate(-7deg); }
+.art-scramble b:nth-child(even) { transform: translateY(6px) rotate(8deg); }

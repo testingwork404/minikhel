@@ -10,7 +10,7 @@ import GameJump from './game-jump';
 
 const filters = ['All', 'Puzzle', 'Arcade', '2-Player', 'Cards'] as const;
 
-const artwork: Partial<Record<Game['slug'], ReactNode>> = {
+const artwork = {
   '2048': <div className="art-tiles">{[2,4,8,16].map(n => <b key={n}>{n}</b>)}</div>,
   snake: <div className="art-snake">{[0,1,2,7,12,13,14,15].map(n => <b key={n} style={{gridArea: (Math.floor(n/5)+1)+' / '+(n%5+1)}}/>)}<i/></div>,
   'tic-tac-toe': <div className="art-tic">{['×','','○','','×','','○','','×'].map((n,i) => <b key={i}>{n}</b>)}</div>,
@@ -23,9 +23,15 @@ const artwork: Partial<Record<Game['slug'], ReactNode>> = {
   'connect-4': <div className="art-connect">{Array.from({length:20},(_,i)=><b key={i} data-disc={[1,7,13,19].includes(i)?1:[8,14,17,18].includes(i)?2:0}/>)}</div>,
   'speed-tap': <div className="art-reflex"><b>1</b><b>2</b><b>3</b><b>4</b></div>,
   minesweeper: <div className="art-minefield">{['1','2','⚑','1','✹','2','1','1','1'].map((cell,i)=><b key={i}>{cell}</b>)}</div>,
-  'word-scramble': <div className="art-word">{Array.from('MIXUP').map((letter,i)=><b key={i}>{letter}</b>)}</div>,
+  'word-scramble': <div className="art-word art-scramble">{Array.from('MIXUP').map((letter,i)=><b key={i}>{letter}</b>)}</div>,
   'rock-paper-scissors': <div className="art-hands">{['✊','✋','✌️'].map(hand=><b key={hand}>{hand}</b>)}</div>,
-};
+  solitaire: <div className="art-playing art-klondike"><b>A<span>♦</span></b></div>,
+  'spider-solitaire': <div className="art-playing art-spider"><b>K</b><b>Q</b><b>J<span>♣</span></b></div>,
+  freecell: <div className="art-playing art-freecell"><b>♣</b><i/><i/><b>♦</b></div>,
+  'high-low': <div className="art-playing art-high-low"><b>↑</b><b>↓</b></div>,
+  'call-break': <div className="art-playing art-call-break"><i/><b>♠</b></div>,
+  'teen-patti-practice': <div className="art-playing art-teen-patti"><b>7</b><b>7</b><b>7</b></div>,
+} satisfies Record<Game['slug'], ReactNode>;
 
 export default function Dashboard() {
   const { profile } = useProfile();
@@ -60,7 +66,7 @@ export default function Dashboard() {
       <div className="filters" aria-label="Filter games">{filters.map(f => <button key={f} aria-pressed={f===category} onClick={()=>setCategory(f)}>{f}</button>)}</div>
       {!visible.length && <p role="status" className="empty">No games match your search.</p>}
       <div className={adUnit('sidebar')?'catalog-ad-layout':undefined}>
-        <div className="cards">{visible.map(game => <a key={game.slug} className="card" href={gamePath(game.slug)}><div className={'art art-'+game.color} aria-hidden>{artwork[game.slug] ?? <span className="brand-icon">{game.category === 'Cards' ? '♠ ♥' : '▦'}</span>}</div><div className="card-copy"><span className={'badge badge-'+game.color}>{game.category}</span><h3>{game.title}</h3><p>{game.description}</p><div className="card-bottom"><span>Best <strong>{profile.best[game.slug] ?? '—'}</strong></span><span className="card-arrow" aria-hidden>↗</span></div></div></a>)}</div>
+        <div className="cards">{visible.map(game => <a key={game.slug} className="card" href={gamePath(game.slug)}><div className={'art art-'+game.color} aria-hidden>{artwork[game.slug]}</div><div className="card-copy"><span className={'badge badge-'+game.color}>{game.category}</span><h3>{game.title}</h3><p>{game.description}</p><div className="card-bottom"><span>Best <strong>{profile.best[game.slug] ?? '—'}</strong></span><span className="card-arrow" aria-hidden>↗</span></div></div></a>)}</div>
         <AdSlot placement="sidebar"/>
       </div>
     </section>
