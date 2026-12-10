@@ -1,4 +1,4 @@
-export type Category = 'Puzzle' | 'Arcade' | '2-Player';
+export type Category = 'Puzzle' | 'Arcade' | '2-Player' | 'Cards';
 type GameDefinition = {
   slug: string;
   title: string;
@@ -169,6 +169,54 @@ export const games = [
     controls:'Tap a hand or press R, P, or S. Number keys 1–3 also work. In Pass & Play, hand over the device after the first choice locks.',
     rules:'Rock beats scissors, scissors beat paper, and paper beats rock. First to three wins takes the match. Draws preserve streaks. Your score is the longest winning streak this match.',
     tip:'Use Next round for another hand and Play Again for a rematch. The recent hand history stays visible through rematches.',
+  },
+  {
+    slug:'solitaire', title:'Klondike Solitaire', category:'Cards', color:'green',
+    keywords:['Klondike Solitaire', 'draw three solitaire', 'free solitaire online'],
+    description:'Build four foundations in the classic seven-column solitaire game.',
+    rules:'Build each suit from Ace to King. In the tableau, build down in alternating colors and fill empty columns with Kings or sequences starting with a King.',
+    controls:'Tap a card to auto-place it, or turn auto-move off and tap a card followed by its destination. Tap the stock to draw or recycle it. Choose Draw 1 or Draw 3 and use Undo to replay a move.',
+    tip:'Prioritize moves that uncover face-down cards. Each foundation card is worth 10 points.',
+  },
+  {
+    slug:'spider-solitaire', title:'Spider Solitaire', category:'Cards', color:'green',
+    keywords:['Spider Solitaire', 'one suit spider', 'two suit spider solitaire'],
+    description:'Clear eight King-to-Ace runs in one-suit or two-suit Spider.',
+    rules:'Build downward by rank across ten columns. Mixed suits can stack together. Only same-suit runs move together, and a complete same-suit King-to-Ace run clears automatically. Fill all empty columns before dealing a row.',
+    controls:'Choose 1 Suit or 2 Suits. Tap the first card of a run, then tap its destination. Swipe sideways to see the full tableau on a narrow screen.',
+    tip:'Keep runs in suit when possible. Each cleared run adds 100 points and every move costs one point, with a minimum score of zero.',
+  },
+  {
+    slug:'freecell', title:'FreeCell', category:'Cards', color:'green',
+    keywords:['FreeCell online', 'FreeCell solitaire', 'classic card puzzle'],
+    description:'Solve an open tableau using four free cells and carefully planned sequences.',
+    rules:'All 52 cards start face-up. Build the foundations by suit from Ace to King, and build the tableau downward in alternating colors. Each free cell holds one card.',
+    controls:'Tap a card or the start of a sequence, then tap a column, cell, or foundation. Undo steps back one move.',
+    tip:'Available free cells and empty columns determine how many cards can move together. Keep a spare column to move longer sequences.',
+  },
+  {
+    slug:'high-low', title:'High-Low Card Streak', category:'Cards', color:'green',
+    keywords:['higher or lower cards', 'high low card game'],
+    description:'Predict the next card and build a scoring streak through a single deck.',
+    rules:'Guess whether the next rank is higher or lower. Aces are high. A tie uses one card and preserves your streak without awarding points. A wrong guess or an empty deck ends the round.',
+    controls:'Tap Higher or Lower to reveal the next card.',
+    tip:'Each correct guess earns 10 points times your current multiplier. The multiplier rises every three correct guesses and caps at five.',
+  },
+  {
+    slug:'call-break', title:'Call Break', category:'Cards', color:'green',
+    keywords:['Call Break online', 'Callbreak card game', 'spades trick taking'],
+    description:'Bid and play five rounds of Call Break against three computer opponents.',
+    rules:'Spades are trump and Aces are high. Follow suit if you can. If you cannot follow suit, play a Spade if you have one. Within your legal suit, beat the winning card when possible. Reach your bid to score it, plus 0.1 for each extra trick. Miss your bid and lose its value.',
+    controls:'Review your hand and confirm your bid. Tap an enabled card when it is your turn. Continue to the next round from the scorecard.',
+    tip:'Count high Spades and side-suit Aces when bidding. The player with the highest total after five rounds wins.',
+  },
+  {
+    slug:'teen-patti-practice', title:'Teen Patti Practice', category:'Cards', color:'green',
+    keywords:['Teen Patti free practice', 'three card hand ranking', 'casual card showdown'],
+    description:'Compare three-card hands against three bots in a free, casual showdown.',
+    rules:'Hands rank from strongest to weakest as Trail or Set, Pure Sequence, Sequence, Color, Pair, then High Card. A-K-Q is the highest sequence, followed by A-2-3. Identical ranks tie. The game has no wagers or prizes.',
+    controls:'Choose See your cards, Blind show to compare without looking, Show to compare after looking, or Pack to fold.',
+    tip:'A Pure Sequence needs three consecutive ranks in the same suit. A Color only needs a matching suit.',
   },
 ] as const satisfies readonly GameDefinition[];
 export type Game = typeof games[number];

@@ -7,6 +7,7 @@ import './games-extra.css';
 import './ads.css';
 import './arcade-rounds.css';
 import './discovery.css';
+import './playing-cards.css';
 
 export const metadata: Metadata = {
   description:homeDescription,

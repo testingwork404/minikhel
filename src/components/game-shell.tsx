@@ -125,14 +125,17 @@ export default function GameShell({game, children}: {game:Game; children:(action
       await arena.current.requestFullscreen();
     } catch { setExpanded(true); }
   }
-  async function share() {
-    const message = [
+  function scoreMessage(origin: string) {
+    return [
       '🕹️ '+game.title+' · MiniKhel',
       '🎯 Score: '+score+' · 🏆 Best: '+best,
       streak ? '🔥 Daily streak: '+streak+' '+(streak===1?'day':'days') : '',
       details,
-      'Play on MiniKhel: '+location.origin+gamePath(game.slug),
+      'Play on MiniKhel: '+origin+gamePath(game.slug),
     ].filter(Boolean).join('\n');
+  }
+  async function share() {
+    const message = scoreMessage(location.origin);
     try {
       await navigator.clipboard.writeText(message);
       setShareText('');
@@ -149,6 +152,10 @@ export default function GameShell({game, children}: {game:Game; children:(action
   function restart() {
     setRound(n=>n+1);
     resetScore();
+    if (game.category === 'Cards') {
+      setResult(null);
+      setDetails('');
+    }
     clearShare();
   }
   function playAgain() {
@@ -159,7 +166,12 @@ export default function GameShell({game, children}: {game:Game; children:(action
   }
   const padType = 'pad' in game ? game.pad : undefined;
   const recommendations = result ? nextGames(game,profile.recent) : [];
-  const shareButton = <button className={result ? 'button' : 'primary'} onClick={share}>Share Score ↗</button>;
+  const shareButton = <>
+    <button className={result ? 'button' : 'primary'} onClick={share}>Share Score ↗</button>
+    {game.category === 'Cards' && <button className="button" onClick={() => {
+      window.open('https://wa.me/?text=' + encodeURIComponent(scoreMessage(location.origin)), '_blank', 'noopener,noreferrer');
+    }}>Share on WhatsApp ↗</button>}
+  </>;
   return <main className="frame game-page">
     <a className="back" href="/#games">← Game library</a>
     <div className="game-heading"><div><span className={'badge badge-'+game.color}>{game.category}</span><h1>{game.title}</h1><p>{game.description}</p></div><div className="scores tabular-nums"><div><span>Score</span><strong>{score}</strong></div><div><span>High Score</span><strong>{best}</strong></div></div></div>

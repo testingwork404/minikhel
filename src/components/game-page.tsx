@@ -19,9 +19,19 @@ const boards = {
   minesweeper:dynamic(()=>import('@/games/minesweeper')),
   'word-scramble':dynamic(()=>import('@/games/word-scramble')),
   'rock-paper-scissors':dynamic(()=>import('@/games/rock-paper-scissors')),
+  'high-low':dynamic(()=>import('@/games/high-low')),
+  'call-break':dynamic(()=>import('@/games/call-break')),
+  'teen-patti-practice':dynamic(()=>import('@/games/teen-patti-practice')),
 };
 
+const SolitaireBoard = dynamic(()=>import('@/games/solitaire-board'));
+const solitaireVariants = { solitaire:'klondike', 'spider-solitaire':'spider', freecell:'freecell' } as const;
+
 export default function GamePage({game}: {game:Game}) {
+  if (game.slug === 'solitaire' || game.slug === 'spider-solitaire' || game.slug === 'freecell') {
+    const variant = solitaireVariants[game.slug];
+    return <GameShell game={game}>{(actions,round)=><SolitaireBoard key={round} actions={actions} round={round} variant={variant}/>}</GameShell>;
+  }
   const Board = boards[game.slug];
-  return <GameShell game={game}>{(actions,round)=><Board actions={actions} round={round}/>}</GameShell>;
+  return <GameShell game={game}>{(actions,round)=><Board key={game.category === 'Cards' ? round : undefined} actions={actions} round={round}/>}</GameShell>;
 }

@@ -3,8 +3,8 @@ import { gamePath, games, type Game } from '@/data/games';
 
 export const siteName = 'MiniKhel';
 export const homeTitle = 'MiniKhel | Free Mini Arcade Games';
-export const homeDescription = 'Play '+games.length+' free browser games, from Speed Tap and Minesweeper to Snake and Wordle. Play solo or with a friend, save personal bests, and keep playing offline.';
-export const homeKeywords = ['free browser games', 'mini arcade games', 'offline web games', 'puzzle games', 'local multiplayer games'];
+export const homeDescription = 'Play '+games.length+' free browser games, including Snake, Wordle, Solitaire, and Call Break. Play solo or with a friend, save personal bests, and keep playing offline.';
+export const homeKeywords = ['free browser games', 'mini arcade games', 'offline web games', 'puzzle games', 'local multiplayer games', 'card games'];
 
 function publicOrigin(value: string | undefined): URL | undefined {
   if (!value) return;

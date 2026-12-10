@@ -1,0 +1,55 @@
+.card-board {
+  --playing-width: clamp(43px, 8vw, 76px);
+  display: grid;
+  gap: 1rem;
+  padding: clamp(8px, 2vw, 20px);
+  background: radial-gradient(ellipse at top, #174c44, #102b2d 72%);
+  border: 1px solid #35736a;
+  border-radius: 14px;
+  color: #f3fbf8;
+  min-width: 0;
+}
+.card-board .button { color: #fff; background: #203a3d; border-color: #659589; }
+.card-board .button[aria-pressed=true] { color: #13231e; background: #bcef90; }
+.card-board button:disabled { opacity: .55; cursor: default; }
+.card-row, .card-stats { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.card-stats { justify-content: space-between; font-variant-numeric: tabular-nums; }
+.card-slot { display: grid; gap: .25rem; text-align: center; font-size: .78rem; justify-items: center; }
+.card-waste { display: flex; }
+.card-waste .playing-card + .playing-card { margin-left: calc(24px - var(--playing-width)); }
+.card-scroll { overflow-x: auto; padding: 5px 5px 12px; }
+.card-tableau { display: grid; grid-template-columns: repeat(var(--columns), var(--playing-width)); gap: clamp(4px, 1vw, 12px); justify-content: space-between; width: max-content; min-width: 100%; }
+.playing-card {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--playing-width);
+  aspect-ratio: 5 / 7;
+  border: 1px solid #bcc8d2;
+  border-radius: 7px;
+  font: 800 clamp(.8rem, 2vw, 1.1rem)/1 system-ui, sans-serif;
+  touch-action: manipulation;
+  flex: none;
+}
+.playing-face { background: #fbfcff; color: #172136; box-shadow: 0 1px 2px #0008; }
+.playing-red { color: #b32142; }
+.playing-corner { position: absolute; inset: 4px auto auto 4px; }
+.playing-suit { font-size: clamp(1.1rem, 3vw, 2.2rem); margin-top: .5rem; }
+.playing-back {
+  color: #e1fff8;
+  background: repeating-linear-gradient(135deg, #265975 0 4px, #21475e 4px 8px);
+  box-shadow: inset 0 0 0 3px #ecf7ff;
+}
+.playing-empty { color: #d4eee7; border: 1px dashed #8ab7a8; background: #0d272d55; }
+.playing-selected, button.playing-card:focus-visible { outline: 3px solid #caff75; outline-offset: 1px; z-index: 1; }
+.card-stack > .playing-card + .playing-card { margin-top: calc(var(--playing-width) * -1.4 + 25px); }
+.card-stack > .playing-back + .playing-card { margin-top: calc(var(--playing-width) * -1.4 + 13px); }
+.card-board p { margin: 0; }
+.card-board .card-status { min-height: 1.5em; }
+.card-hand { display: flex; flex-wrap: wrap; gap: .35rem; }
+.card-hand .playing-card { --playing-width: clamp(43px, 7vw, 64px); }
+.card-score-table { width: 100%; min-width: 450px; text-align: left; font-variant-numeric: tabular-nums; }
+.card-score-table :is(th,td) { padding: .35rem; }
+.card-score-table caption { text-align: left; padding-bottom: .45rem; }
+.card-showdown { display: grid; grid-template-columns: repeat(auto-fit,minmax(156px,1fr)); gap: .75rem; }
+.card-showdown > section { display: grid; align-content: start; gap: .45rem; }

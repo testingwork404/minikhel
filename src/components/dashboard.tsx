@@ -8,7 +8,7 @@ import { activeStreak, useProfile } from './profile';
 import AdSlot from './ad-slot';
 import GameJump from './game-jump';
 
-const filters = ['All', 'Puzzle', 'Arcade', '2-Player'] as const;
+const filters = ['All', 'Puzzle', 'Arcade', '2-Player', 'Cards'] as const;
 
 const artwork: Partial<Record<Game['slug'], ReactNode>> = {
   '2048': <div className="art-tiles">{[2,4,8,16].map(n => <b key={n}>{n}</b>)}</div>,
@@ -60,7 +60,7 @@ export default function Dashboard() {
       <div className="filters" aria-label="Filter games">{filters.map(f => <button key={f} aria-pressed={f===category} onClick={()=>setCategory(f)}>{f}</button>)}</div>
       {!visible.length && <p role="status" className="empty">No games match your search.</p>}
       <div className={adUnit('sidebar')?'catalog-ad-layout':undefined}>
-        <div className="cards">{visible.map(game => <a key={game.slug} className="card" href={gamePath(game.slug)}><div className={'art art-'+game.color} aria-hidden>{artwork[game.slug] ?? <span className="brand-icon">▦</span>}</div><div className="card-copy"><span className={'badge badge-'+game.color}>{game.category}</span><h3>{game.title}</h3><p>{game.description}</p><div className="card-bottom"><span>Best <strong>{profile.best[game.slug] ?? '—'}</strong></span><span className="card-arrow" aria-hidden>↗</span></div></div></a>)}</div>
+        <div className="cards">{visible.map(game => <a key={game.slug} className="card" href={gamePath(game.slug)}><div className={'art art-'+game.color} aria-hidden>{artwork[game.slug] ?? <span className="brand-icon">{game.category === 'Cards' ? '♠ ♥' : '▦'}</span>}</div><div className="card-copy"><span className={'badge badge-'+game.color}>{game.category}</span><h3>{game.title}</h3><p>{game.description}</p><div className="card-bottom"><span>Best <strong>{profile.best[game.slug] ?? '—'}</strong></span><span className="card-arrow" aria-hidden>↗</span></div></div></a>)}</div>
         <AdSlot placement="sidebar"/>
       </div>
     </section>

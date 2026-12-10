@@ -13,7 +13,7 @@ export default function Home() {
       name:'MiniKhel',
       description:homeDescription,
       applicationCategory:'GameApplication',
-      applicationSubCategory:'Arcade, puzzle, and local multiplayer games',
+      applicationSubCategory:'Arcade, puzzle, local multiplayer, and card games',
       operatingSystem:'Any operating system with a modern web browser',
       browserRequirements:'Requires JavaScript',
       isAccessibleForFree:true,
