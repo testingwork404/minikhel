@@ -9,6 +9,7 @@ type GameDefinition = {
   rules: string;
   tip: string;
   keywords: readonly string[];
+  icon?: string;
   pad?: 'directions' | 'horizontal';
 };
 
@@ -217,6 +218,46 @@ export const games = [
     rules:'Hands rank from strongest to weakest as Trail or Set, Pure Sequence, Sequence, Color, Pair, then High Card. A-K-Q is the highest sequence, followed by A-2-3. Identical ranks tie. The game has no wagers or prizes.',
     controls:'Choose See your cards, Blind show to compare without looking, Show to compare after looking, or Pack to fold.',
     tip:'A Pure Sequence needs three consecutive ranks in the same suit. A Color only needs a matching suit.',
+  },
+  {
+    slug:'chess', title:'Chess', category:'2-Player', color:'blue',
+    keywords:['free chess online', 'chess against computer', 'pass and play chess'],
+    description:'Play classic chess with a friend on one device or face the computer on Beginner, Medium, or Hard.',
+    rules:'White moves first. Put the opposing king in checkmate to win. Castling, en passant, and all four pawn promotion choices are supported. Stalemate and insufficient material draw automatically, as do threefold repetition and the fifty-move rule.',
+    controls:'Choose Pass & Play or vs. AI. Tap a piece to see its legal moves, then tap a highlighted square. Choose a new piece when a pawn reaches the far rank.',
+    tip:'Develop your knights and bishops early, protect your king, and check which pieces can capture on your intended square.',
+  },
+  {
+    slug:'bead-16', title:'Bead 16 / Sholo Guti', category:'2-Player', color:'amber', icon:'beads',
+    keywords:['Sholo Guti online', 'Bead 16 board game', 'Sixteen Soldiers'],
+    description:'Move and jump with sixteen pieces on the traditional Sholo Guti board. Play locally or against the computer.',
+    rules:'Move one point along a line to an empty spot. If a capture is available, jump over an adjacent opponent onto the empty point immediately beyond and continue jumping with the same piece while possible. Win by taking all opposing pieces or blocking every legal move.',
+    controls:'Choose Pass & Play or vs. AI. Tap a piece, then tap a highlighted destination.',
+    tip:'Look for chains of jumps before committing. A piece left beside an opponent with an empty landing point can be captured.',
+  },
+  {
+    slug:'ludo', title:'Ludo', category:'2-Player', color:'orange', icon:'dice',
+    keywords:['Ludo online offline', 'local multiplayer Ludo', 'Ludo against computer'],
+    description:'Race your tokens home in a two- to four-player match with friends or computer opponents.',
+    rules:'Roll a six to bring a token out of its yard. A playable six gives another roll. Land on an opponent outside a marked safe square to send them back to their yard. Shared squares never block movement. Use an exact roll to reach home. The first color to finish every token wins.',
+    controls:'Set the player count and choose Classic with four tokens or Quick with two. Roll the dice and tap a highlighted token or its move button. In AI mode, you play Amber.',
+    tip:'Get a second token onto the track so you have more choices, and use the marked safe squares when a rival is close behind.',
+  },
+  {
+    slug:'nine-mens-morris', title:'Nine Men’s Morris', category:'2-Player', color:'purple', icon:'mills',
+    keywords:['Nine Mens Morris', 'Mills board game', 'Nine Men’s Morris online'],
+    description:'Place nine pieces, form mills, and outmaneuver a friend or the computer.',
+    rules:'Place nine pieces each, then slide pieces along the lines. A new line of three lets you remove one opposing piece outside a mill. If all their pieces are in mills, you may remove any. Once placement ends, win by leaving the opponent fewer than three pieces or no legal move.',
+    controls:'Tap an empty point to place a piece. To move, tap your piece and then a highlighted point. If flying is enabled, a player with exactly three pieces can move to any empty point.',
+    tip:'Look for a piece you can slide between two positions to alternate between mills.',
+  },
+  {
+    slug:'char-bhar', title:'Align It / Char Bhar', category:'2-Player', color:'pink', icon:'align',
+    keywords:['Char Bhar online', 'Align It board game', 'four bead alignment game'],
+    description:'Place four beads each, then slide along the lines to make three in a row against a friend or the computer.',
+    rules:'Take turns placing four beads each. Once all eight are down, move one bead along a line to the adjacent empty point. Complete three in a row through your destination to win. A blocked player passes, and a position repeated three times is a draw.',
+    controls:'Choose Pass & Play or vs. AI. Tap an empty point to place a bead. In the movement phase, tap your bead and then a highlighted point.',
+    tip:'The center connects to every other point. During placement, look for a line you can complete by sliding a bead on your first move.',
   },
 ] as const satisfies readonly GameDefinition[];
 export type Game = typeof games[number];

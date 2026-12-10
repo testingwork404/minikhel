@@ -22,6 +22,11 @@ const boards = {
   'high-low':dynamic(()=>import('@/games/high-low')),
   'call-break':dynamic(()=>import('@/games/call-break')),
   'teen-patti-practice':dynamic(()=>import('@/games/teen-patti-practice')),
+  chess:dynamic(()=>import('@/games/chess')),
+  'bead-16':dynamic(()=>import('@/games/bead-16')),
+  ludo:dynamic(()=>import('@/games/ludo')),
+  'nine-mens-morris':dynamic(()=>import('@/games/nine-mens-morris')),
+  'char-bhar':dynamic(()=>import('@/games/char-bhar')),
 };
 
 const SolitaireBoard = dynamic(()=>import('@/games/solitaire-board'));
@@ -33,5 +38,5 @@ export default function GamePage({game}: {game:Game}) {
     return <GameShell game={game}>{(actions,round)=><SolitaireBoard key={round} actions={actions} round={round} variant={variant}/>}</GameShell>;
   }
   const Board = boards[game.slug];
-  return <GameShell game={game}>{(actions,round)=><Board key={game.category === 'Cards' ? round : undefined} actions={actions} round={round}/>}</GameShell>;
+  return <GameShell game={game}>{(actions,round)=><Board key={game.category === 'Cards' || game.slug === 'chess' || 'icon' in game ? round : undefined} actions={actions} round={round}/>}</GameShell>;
 }

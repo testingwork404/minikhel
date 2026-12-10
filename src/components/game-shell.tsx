@@ -152,7 +152,7 @@ export default function GameShell({game, children}: {game:Game; children:(action
   function restart() {
     setRound(n=>n+1);
     resetScore();
-    if (game.category === 'Cards') {
+    if (game.category === 'Cards' || game.slug === 'chess' || 'icon' in game) {
       setResult(null);
       setDetails('');
     }
@@ -168,7 +168,7 @@ export default function GameShell({game, children}: {game:Game; children:(action
   const recommendations = result ? nextGames(game,profile.recent) : [];
   const shareButton = <>
     <button className={result ? 'button' : 'primary'} onClick={share}>Share Score ↗</button>
-    {game.category === 'Cards' && <button className="button" onClick={() => {
+    {(game.category === 'Cards' || game.slug === 'chess' || 'icon' in game) && <button className="button" onClick={() => {
       window.open('https://wa.me/?text=' + encodeURIComponent(scoreMessage(location.origin)), '_blank', 'noopener,noreferrer');
     }}>Share on WhatsApp ↗</button>}
   </>;

@@ -6,6 +6,7 @@ import { adUnit } from '@/lib/ads';
 import { randomGame, rememberGame } from '@/lib/discovery';
 import { activeStreak, useProfile } from './profile';
 import AdSlot from './ad-slot';
+import ChessPiece from './chess-piece';
 import GameJump from './game-jump';
 
 const filters = ['All', 'Puzzle', 'Arcade', '2-Player', 'Cards'] as const;
@@ -31,7 +32,15 @@ const artwork = {
   'high-low': <div className="art-playing art-high-low"><b>↑</b><b>↓</b></div>,
   'call-break': <div className="art-playing art-call-break"><i/><b>♠</b></div>,
   'teen-patti-practice': <div className="art-playing art-teen-patti"><b>7</b><b>7</b><b>7</b></div>,
-} satisfies Record<Game['slug'], ReactNode>;
+  chess: <div className="art-chess"><ChessPiece type="n" color="w"/></div>,
+} satisfies Record<Exclude<Game, {icon: string}>['slug'], ReactNode>;
+
+const boardArtwork = {
+  beads: <div className="art-board-beads"><i/><i/><i/><i/><i/><i/><i/><i/><i/></div>,
+  dice: <div className="art-board-die">⚄</div>,
+  mills: <div className="art-board-mills"><i/><i/><i/></div>,
+  align: <div className="art-board-align"><i/><i/><i/><i/><i/><i/><i/><i/><i/></div>,
+} satisfies Record<Extract<Game, {icon: string}>['icon'], ReactNode>;
 
 export default function Dashboard() {
   const { profile } = useProfile();
@@ -66,7 +75,7 @@ export default function Dashboard() {
       <div className="filters" aria-label="Filter games">{filters.map(f => <button key={f} aria-pressed={f===category} onClick={()=>setCategory(f)}>{f}</button>)}</div>
       {!visible.length && <p role="status" className="empty">No games match your search.</p>}
       <div className={adUnit('sidebar')?'catalog-ad-layout':undefined}>
-        <div className="cards">{visible.map(game => <a key={game.slug} className="card" href={gamePath(game.slug)}><div className={'art art-'+game.color} aria-hidden>{artwork[game.slug]}</div><div className="card-copy"><span className={'badge badge-'+game.color}>{game.category}</span><h3>{game.title}</h3><p>{game.description}</p><div className="card-bottom"><span>Best <strong>{profile.best[game.slug] ?? '—'}</strong></span><span className="card-arrow" aria-hidden>↗</span></div></div></a>)}</div>
+        <div className="cards">{visible.map(game => <a key={game.slug} className="card" href={gamePath(game.slug)}><div className={'art art-'+game.color} aria-hidden>{'icon' in game ? boardArtwork[game.icon] : artwork[game.slug]}</div><div className="card-copy"><span className={'badge badge-'+game.color}>{game.category}</span><h3>{game.title}</h3><p>{game.description}</p><div className="card-bottom"><span>Best <strong>{profile.best[game.slug] ?? '—'}</strong></span><span className="card-arrow" aria-hidden>↗</span></div></div></a>)}</div>
         <AdSlot placement="sidebar"/>
       </div>
     </section>

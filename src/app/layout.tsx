@@ -8,6 +8,8 @@ import './ads.css';
 import './arcade-rounds.css';
 import './discovery.css';
 import './playing-cards.css';
+import './chess.css';
+import './classic-boards.css';
 
 export const metadata: Metadata = {
   description:homeDescription,
